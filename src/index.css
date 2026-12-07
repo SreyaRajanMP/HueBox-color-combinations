@@ -7,4 +7,19 @@ html, body, #root { height: 100%; margin: 0; font-family: system-ui, sans-serif;
 button { padding: 8px 14px; font: inherit; cursor: pointer; }
 
 .palette { flex: 1; display: flex; }
-.card { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 32px; font-weight: 600; color: #fff; }
+.card {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 32px;
+  transition: background 0.25s ease;
+}
+
+.hex {
+  border: none;
+  background: transparent;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
