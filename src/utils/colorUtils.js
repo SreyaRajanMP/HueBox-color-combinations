@@ -11,12 +11,24 @@ export function hslToHex(h, s, l) {
   return `#${f(0)}${f(8)}${f(4)}`.toUpperCase();
 }
 
-export function generatePalette(count = 5) {
+// Hue offsets (in degrees) for each harmony rule.
+export const HARMONIES = {
+  analogous: [0, 25, 50, -25, -50],
+  complementary: [0, 15, 180, 195, 165],
+  triadic: [0, 120, 240, 20, 140],
+  mixed: [0, 30, 180, 210, 60],
+};
+
+// Locked positions keep their current color; the rest are regenerated.
+export function generatePalette(count = 5, harmony = "mixed", current = [], locked = []) {
+  const offsets = HARMONIES[harmony] || HARMONIES.mixed;
   const base = rand(0, 359);
-  const offsets = [0, 30, 180, 210, 60];
-  return Array.from({ length: count }, (_, i) =>
-    hslToHex((base + offsets[i % offsets.length]) % 360, rand(50, 80), rand(38, 72))
-  );
+
+  return Array.from({ length: count }, (_, i) => {
+    if (locked[i] && current[i]) return current[i];
+    const hue = (base + offsets[i % offsets.length] + rand(-8, 8) + 360) % 360;
+    return hslToHex(hue, rand(50, 80), rand(38, 72));
+  });
 }
 
 export function hexToRgb(hex) {
