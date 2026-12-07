@@ -50,3 +50,18 @@ select { padding: 8px; font: inherit; }
 .fav-strip { display: flex; width: 110px; height: 32px; padding: 0; overflow: hidden; }
 .fav-strip span { flex: 1; }
 .fav-remove { padding: 2px 8px; }
+.tabs { display: flex; gap: 6px; }
+.tabs button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+
+.search { flex: 1; overflow-y: auto; padding: 20px; }
+.search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.search-row input { flex: 1; min-width: 220px; padding: 8px 10px; font: inherit; }
+.error { color: #c0392b; margin: 8px 0 0; }
+.hint { opacity: 0.7; }
+
+.schemes { display: grid; gap: 20px; margin-top: 20px; }
+.scheme-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 10px; flex-wrap: wrap; }
+.scheme-head h2 { margin: 0; font-size: 1rem; }
+.scheme-actions { display: flex; gap: 8px; }
+.swatches { display: flex; border-radius: 6px; overflow: hidden; }
+.swatch { flex: 1; height: 72px; border: none; font-weight: 600; cursor: pointer; }
