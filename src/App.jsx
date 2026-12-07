@@ -83,7 +83,10 @@ export default function App() {
   return (
     <div className="app">
       <header className="controls">
-        <h1>Color Combo</h1>
+        <div><h1>HueBox</h1>
+          <p className="tagline">Generate beautiful color palettes</p>
+        </div>
+
 
         <div className="tabs">
           <button aria-pressed={mode === "random"} onClick={() => setMode("random")}>
