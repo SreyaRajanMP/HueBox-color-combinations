@@ -18,3 +18,15 @@ export function generatePalette(count = 5) {
     hslToHex((base + offsets[i % offsets.length]) % 360, rand(50, 80), rand(38, 72))
   );
 }
+
+export function hexToRgb(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+
+// Returns black or white, whichever is more readable on the given background.
+export function readableTextColor(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+  return brightness > 150 ? "#111111" : "#FFFFFF";
+}
