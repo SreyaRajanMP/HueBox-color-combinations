@@ -36,11 +36,14 @@ export const SaveIcon = (props) => (
 
 export const FolderStarIcon = (props) => (
   <svg {...base} {...props}>
-    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+    <path
+      d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"
+      strokeWidth="2.2"
+    />
     <polygon
-      points="12 10 13.5 13 16.8 13.4 14.4 15.7 15 19 12 17.4 9 19 9.6 15.7 7.2 13.4 10.5 13"
+      points="15.3 9.1 16.2 11.9 19.2 11.9 16.8 13.7 17.7 16.5 15.3 14.8 12.9 16.5 13.8 13.7 11.4 11.9 14.4 11.9"
       fill="currentColor"
-      strokeWidth="1"
+      stroke="none"
     />
   </svg>
 );
