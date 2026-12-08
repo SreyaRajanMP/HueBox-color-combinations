@@ -138,3 +138,26 @@ export function getSchemes(hex) {
     },
   ];
 }
+
+const LIGHTNESS_STEPS = [0, 6, -6, 10, -10];
+
+// Builds one 5-color palette per harmony around the typed color.
+export function getHarmonyPalettes(hex) {
+  const base = hex.toUpperCase();
+  const { h, s, l } = hexToHsl(base);
+  const isGray = s < 8; // grays have no hue, so use a blue accent
+  const hue = isGray ? 210 : h;
+  const sat = isGray ? 60 : s;
+
+  return Object.entries(HARMONIES).map(([name, offsets]) => {
+    const colors = offsets
+      .map((deg, i) => ({ deg, step: LIGHTNESS_STEPS[i % LIGHTNESS_STEPS.length] }))
+      .sort((a, b) => a.deg - b.deg)
+      .map(({ deg, step }) =>
+        deg === 0
+          ? base
+          : hslToHex((hue + deg + 360) % 360, sat, Math.min(90, Math.max(10, l + step)))
+      );
+    return { name, colors };
+  });
+}
