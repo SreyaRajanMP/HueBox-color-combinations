@@ -7,7 +7,7 @@ Generate beautiful color palettes.
 ![HueBox search screen](./Screenshots/Search.png)
 ![HueBox saved screen](./Screenshots/Saved.png)
 
-**Live demo:** <add your link after deploying>
+**Live demo:** <https://hue-box-color-combinations.vercel.app>
 
 ## Features
 - Generate 5-color palettes with a button or the spacebar
