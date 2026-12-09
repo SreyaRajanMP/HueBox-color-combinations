@@ -1,19 +1,53 @@
-# React + Vite
+# HueBox
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Generate beautiful color palettes.
 
-Currently, two official plugins are available:
+![HueBox landing screen](./Screenshots/Landing.png)
+![HueBox generator screen](./Screenshots/Generation.png)
+![HueBox search screen](./Screenshots/Search.png)
+![HueBox saved screen](./Screenshots/Saved.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live demo:** <add your link after deploying>
 
-## React Compiler
+## Features
+- Generate 5-color palettes with a button or the spacebar
+- Four harmony modes: analogous, complementary, triadic, mixed
+- Lock colors you like and regenerate the rest
+- Click any color to copy its hex code
+- Search by color (name, hex, rgb or hsl) to see matching palettes
+- Save favorite palettes in the browser and manage them on the Saved screen
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Tech stack
+React, Vite, Vitest, plain CSS. Fonts: MonteCarlo and Roboto (Google Fonts).
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Run locally
+```bash
+git clone https://github.com/<SreyaRajanMP>/<HueBox-color-combinations>.git
+cd <HueBox-color-combinations>
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+## Scripts
+- `npm run dev` starts the dev server
+- `npm test` runs the unit tests
+- `npm run build` creates a production build in `dist/`
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project structure
+```
+src/
+├── App.jsx                  screen switching and shared state
+├── components/
+│   ├── Home.jsx             landing screen
+│   ├── Generator.jsx        harmony buttons, palette, Generate and Save
+│   ├── ColorCard.jsx        one color: hex, copy, lock
+│   ├── SearchView.jsx       search bar and harmony results
+│   ├── SavedView.jsx        saved palettes with delete
+│   └── Icons.jsx            SVG icons
+└── utils/
+    ├── colorUtils.js        color generation and parsing
+    └── colorNames.js        CSS color name lookup
+```
+
+## Authors
+Sreya Rajan MP
